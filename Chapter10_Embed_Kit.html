@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson Embed Kit</title>
+<style>
+:root{--bg:#f4f5fa;--card:#ffffff;--well:#eceef8;--line:#d5d8e8;--ink:#14162b;--muted:#4f5373;--brand:#0000cc;--on-brand:#ffffff;--brand-tint:#e6e6fa;--gold:#ffcc00;--on-gold:#14162b;--gold-tint:#fff6cc;--ok:#0b6e4f;--code-bg:#14162b;--code-ink:#e9ebff;--focus:#0000cc}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b0d1a;--card:#151935;--well:#1e2347;--line:#2f3563;--ink:#eef0ff;--muted:#a9aed0;--brand:#9a9aff;--on-brand:#0b0d1a;--brand-tint:#23285a;--gold-tint:#3a3110;--ok:#5fd3a8;--code-bg:#07081a;--code-ink:#e9ebff;--focus:#ffcc00}}
+:root[data-theme="dark"]{--bg:#0b0d1a;--card:#151935;--well:#1e2347;--line:#2f3563;--ink:#eef0ff;--muted:#a9aed0;--brand:#9a9aff;--on-brand:#0b0d1a;--brand-tint:#23285a;--gold-tint:#3a3110;--ok:#5fd3a8;--code-bg:#07081a;--code-ink:#e9ebff;--focus:#ffcc00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,"Helvetica Neue",Helvetica,sans-serif}
+a{color:var(--brand)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+header{background:var(--brand);color:var(--on-brand);padding:48px 16px 32px;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--gold)}
+.wrap{max-width:860px;margin:0 auto}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 8px}
+header .eyebrow{opacity:.85}
+h1{font-size:38px;line-height:1.1;margin:0 0 12px;letter-spacing:-.5px}
+header p{margin:0;max-width:640px;opacity:.92}
+main{padding:32px 16px 64px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px;margin-bottom:24px}
+h2{font-size:24px;line-height:1.25;margin:0 0 6px}
+h2 .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:16px;margin-right:10px;vertical-align:2px}
+h3{font-size:18px;margin:20px 0 6px}
+.lead{color:var(--muted);margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child{width:22%}th:last-child{width:28%}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:var(--muted)}
+input[type=url],input[type=text],input[type=number]{font:inherit;font-weight:400;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:9px 11px;width:100%}
+.check{flex-direction:row;align-items:center;gap:8px;font-weight:400;color:var(--ink);margin-top:12px}
+.check input{accent-color:var(--brand);width:18px;height:18px}
+.warn{background:var(--gold-tint);border-radius:8px;padding:12px 16px;margin-top:16px;font-size:15px}
+.warn:empty{display:none}
+.tabs{display:flex;gap:4px;background:var(--well);padding:4px;border-radius:8px;margin:20px 0 12px;flex-wrap:wrap}
+.tab{all:unset;flex:1 1 auto;text-align:center;padding:9px 14px;border-radius:4px;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer}
+.tab[aria-selected=true]{background:var(--card);color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tab:focus-visible{outline:2px solid var(--focus)}
+.panel[hidden]{display:none}
+.code{position:relative}
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:16px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow:auto}
+.copy{position:absolute;top:10px;right:10px}
+.btn{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:999px;padding:9px 20px;background:var(--brand);color:var(--on-brand);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
+.copied{background:var(--ok)!important;color:var(--card)!important}
+ol{padding-left:1.3em;margin:8px 0 0}
+ol li{margin-bottom:8px}
+ol li::marker{color:var(--brand);font-weight:700}
+.preview{margin-top:16px;border:1px dashed var(--line);border-radius:8px;padding:12px;background:var(--well)}
+.preview iframe{width:100%;border:0;background:#fff;border-radius:4px;display:block}
+.muted{color:var(--muted);font-size:14px}
+kbd{font:13px ui-monospace,Menlo,monospace;background:var(--well);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+@media (max-width:640px){.fields{grid-template-columns:1fr}section{padding:20px}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="eyebrow">Chapter 10 · Radiographic Exposure Technique</p>
+  <h1>Lesson embed kit</h1>
+  <p>Put the browser version of the lesson inside a Canvas page or a Google Site. Host the file, paste its address below, and copy the code.</p>
+</div></header>
+
+<main class="wrap">
+
+<section>
+  <h2><span class="n">1</span>Host the lesson file</h2>
+  <p class="lead">Canvas pages and Google Sites won't run the lesson if you paste the file's contents in, so the file has to live at a web address first. Use one of these:</p>
+  <table>
+    <thead><tr><th>Where</th><th>How</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Canvas Files</strong></td><td>Course <kbd>Files</kbd> → <kbd>Upload</kbd> <code>Chapter10_Exposure_Technique.html</code>. Open the file, then copy the address from the browser's address bar.</td><td>Canvas courses. Only enrolled students can open it.</td></tr>
+      <tr><td><strong>Your school's web space</strong></td><td>Ask IT or your teaching center where course web files go, and upload the file there.</td><td>Google Sites and any LMS.</td></tr>
+      <tr><td><strong>GitHub Pages</strong></td><td>Create a public repository, upload the file, and turn on Pages in Settings. The address is <code>https://&lt;user&gt;.github.io/&lt;repo&gt;/Chapter10_Exposure_Technique.html</code>.</td><td>Google Sites, free. The file is public.</td></tr>
+    </tbody>
+  </table>
+  <p class="warn">The lesson contains textbook figures (Fauber, Mosby). Prefer hosting that only your students can reach, such as Canvas Files or a password-protected school site.</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Make your embed code</h2>
+  <p class="lead">Paste the lesson's address. The code updates as you type.</p>
+  <div class="fields">
+    <label>Lesson address (URL)<input type="url" id="url" placeholder="https://…/Chapter10_Exposure_Technique.html" autocomplete="off"></label>
+    <label>Frame height (px)<input type="number" id="height" value="900" min="400" max="3000" step="50"></label>
+  </div>
+  <label style="margin-top:16px">Title (read by screen readers and shown on the button)<input type="text" id="title" value="Chapter 10: Radiographic Exposure Technique"></label>
+  <label class="check"><input type="checkbox" id="newtab" checked>Add an "Open in a new tab" link under the frame</label>
+  <div class="warn" id="msg" role="status"></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="canvas">Canvas page</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sites">Google Sites</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="link">Link button only</button>
+  </div>
+
+  <div class="panel" data-panel="canvas" role="tabpanel">
+    <div class="code"><pre id="code-canvas"></pre><button class="btn copy" data-copy="code-canvas">Copy</button></div>
+    <h3>In Canvas</h3>
+    <ol>
+      <li>Open the page (or create one under <kbd>Pages</kbd> → <kbd>+ Page</kbd>) and click <kbd>Edit</kbd>.</li>
+      <li>Switch the editor to HTML: click the <kbd>&lt;/&gt;</kbd> icon at the bottom right of the editor.</li>
+      <li>Paste the code where the lesson should appear.</li>
+      <li>Click <kbd>Save</kbd> (or <kbd>Save &amp; Publish</kbd>), then open <kbd>Student View</kbd> to check it.</li>
+    </ol>
+    <p class="muted">If the frame shows a download prompt or a blank box, your Canvas admin may block that address in frames. Use the <strong>Link button only</strong> tab instead, or host the file elsewhere.</p>
+  </div>
+
+  <div class="panel" data-panel="sites" role="tabpanel" hidden>
+    <div class="code"><pre id="code-sites"></pre><button class="btn copy" data-copy="code-sites">Copy</button></div>
+    <h3>In Google Sites</h3>
+    <ol>
+      <li>Open the page in edit mode and choose <kbd>Insert</kbd> → <kbd>Embed</kbd> in the right panel.</li>
+      <li>Select the <kbd>Embed code</kbd> tab, paste the code, and click <kbd>Next</kbd> → <kbd>Insert</kbd>.</li>
+      <li>Drag the box's bottom edge down until the whole frame shows with no inner scrollbar on the outside. Widen it to full width.</li>
+      <li>Click <kbd>Preview</kbd>, check it on the phone size too, then <kbd>Publish</kbd>.</li>
+    </ol>
+    <p class="muted">Google Sites can't hold the file itself, so use an address from step 1 that isn't Canvas (Canvas Files require a Canvas login).</p>
+  </div>
+
+  <div class="panel" data-panel="link" role="tabpanel" hidden>
+    <div class="code"><pre id="code-link"></pre><button class="btn copy" data-copy="code-link">Copy</button></div>
+    <h3>When to use it</h3>
+    <p>A button that opens the lesson full-screen in a new tab. It always works, gives students the most room, and suits phones best. Paste it in the HTML view of a Canvas page, or in a Google Sites <kbd>Embed code</kbd> box.</p>
+  </div>
+
+  <div class="preview">
+    <p class="muted" style="margin:0 0 8px"><strong>Preview</strong> — how the frame will look. A blank box here usually means the host refuses to be framed.</p>
+    <div id="preview"><p class="muted" style="margin:0">Paste an address above to see it.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Before students use it</h2>
+  <ol>
+    <li>Open the page as a student (Canvas <kbd>Student View</kbd>, or a private browser window for Google Sites) and finish one section.</li>
+    <li>Check it on a phone. If the frame feels cramped, switch to the link button.</li>
+    <li>Tell students progress is saved only in the browser they use. Some browsers don't save progress inside an embedded frame, so the lesson may restart if they leave. The <strong>Open in a new tab</strong> link avoids that.</li>
+    <li>For grades, use the SCORM package instead of an embed. Embedded lessons don't report scores to Canvas.</li>
+  </ol>
+</section>
+
+<p class="muted">Built for the Chapter 10 lesson. For other chapters, upload that chapter's HTML file and paste its address here.</p>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function clean(u){
+    u=(u||"").trim();
+    try{var p=new URL(u);if(p.protocol!=="https:"&&p.protocol!=="http:")return {u:"",err:"The address must start with https://"};return {u:p.href,http:p.protocol==="http:"};}catch(e){return {u:"",err:u?"That doesn't look like a full web address. It should start with https://":""};}
+  }
+  function build(){
+    var c=clean($("url").value), h=Math.min(3000,Math.max(400,parseInt($("height").value,10)||900)), t=$("title").value.trim()||"Lesson";
+    var msg=c.err||"";
+    if(c.http) msg="This address uses http://. Canvas and Google Sites block http:// frames; use the https:// address.";
+    $("msg").textContent=msg;
+    var url=c.u||"https://YOUR-ADDRESS/Chapter10_Exposure_Technique.html";
+    var link='<p style="margin:8px 0 0;"><a href="'+esc(url)+'" target="_blank" rel="noopener">Open the lesson in a new tab</a></p>';
+    var frame='<iframe src="'+esc(url)+'" title="'+esc(t)+'" width="100%" height="'+h+'" style="width:100%; max-width:100%; height:'+h+'px; border:1px solid #d5d8e8; border-radius:8px;" loading="lazy" allowfullscreen></iframe>';
+    var canvas=frame+($("newtab").checked?"\n"+link:"");
+    var sites='<!DOCTYPE html>\n<html><head><meta name="viewport" content="width=device-width,initial-scale=1">\n<style>html,body{margin:0;height:100%;}iframe{display:block;width:100%;height:'+h+'px;border:0;}p{font:15px Arial,sans-serif;margin:8px 0;}</style></head>\n<body>\n<iframe src="'+esc(url)+'" title="'+esc(t)+'" loading="lazy" allowfullscreen></iframe>'+($("newtab").checked?'\n<p><a href="'+esc(url)+'" target="_blank" rel="noopener">Open the lesson in a new tab</a></p>':"")+'\n</body></html>';
+    var btn='<p><a href="'+esc(url)+'" target="_blank" rel="noopener" style="display:inline-block; background:#0000cc; color:#ffffff; font-family:Arial,sans-serif; font-weight:bold; text-decoration:none; padding:12px 28px; border-radius:999px;">Start: '+esc(t)+'</a></p>';
+    $("code-canvas").textContent=canvas; $("code-sites").textContent=sites; $("code-link").textContent=btn;
+    var pv=$("preview");
+    if(c.u&&!c.http){
+      var f=pv.querySelector("iframe");
+      if(!f||f.getAttribute("src")!==c.u){pv.innerHTML="";f=document.createElement("iframe");f.src=c.u;f.title=t;pv.appendChild(f);}
+      f.style.height=Math.min(h,600)+"px";
+    } else pv.innerHTML='<p class="muted" style="margin:0">Paste an address above to see it.</p>';
+  }
+  ["url","height","title","newtab"].forEach(function(id){$(id).addEventListener("input",build);$(id).addEventListener("change",build);});
+  var tabs=[].slice.call(document.querySelectorAll(".tab"));
+  tabs.forEach(function(b,i){b.addEventListener("click",function(){tabs.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on);document.querySelector('[data-panel="'+x.dataset.tab+'"]').hidden=!on;});});
+    b.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var k=(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;tabs[k].click();tabs[k].focus();e.preventDefault();}});});
+  document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+    var text=$(b.dataset.copy).textContent;
+    function done(){b.textContent="Copied";b.classList.add("copied");setTimeout(function(){b.textContent="Copy";b.classList.remove("copied");},1600);}
+    function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else fallback();
+  });});
+  build();
+})();
+</script>
+</body>
+</html>
